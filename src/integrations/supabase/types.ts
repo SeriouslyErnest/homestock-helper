@@ -749,6 +749,104 @@ export type Database = {
         }
         Relationships: []
       }
+      price_comparison_entries: {
+        Row: {
+          brand_name: string
+          comparison_id: string
+          created_at: string
+          created_by: string | null
+          household_id: string
+          id: string
+          multipliers: number[]
+          note: string | null
+          price: number
+          updated_at: string
+        }
+        Insert: {
+          brand_name: string
+          comparison_id: string
+          created_at?: string
+          created_by?: string | null
+          household_id: string
+          id?: string
+          multipliers: number[]
+          note?: string | null
+          price: number
+          updated_at?: string
+        }
+        Update: {
+          brand_name?: string
+          comparison_id?: string
+          created_at?: string
+          created_by?: string | null
+          household_id?: string
+          id?: string
+          multipliers?: number[]
+          note?: string | null
+          price?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "price_comparison_entries_comparison_id_fkey"
+            columns: ["comparison_id"]
+            isOneToOne: false
+            referencedRelation: "price_comparisons"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "price_comparison_entries_household_id_fkey"
+            columns: ["household_id"]
+            isOneToOne: false
+            referencedRelation: "households"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      price_comparisons: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          currency_symbol: string
+          household_id: string
+          id: string
+          multiplier_labels: string[]
+          name: string
+          unit_label: string
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          currency_symbol?: string
+          household_id: string
+          id?: string
+          multiplier_labels: string[]
+          name: string
+          unit_label: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          currency_symbol?: string
+          household_id?: string
+          id?: string
+          multiplier_labels?: string[]
+          name?: string
+          unit_label?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "price_comparisons_household_id_fkey"
+            columns: ["household_id"]
+            isOneToOne: false
+            referencedRelation: "households"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       product_reports: {
         Row: {
           barcode: string

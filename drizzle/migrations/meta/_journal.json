@@ -204,6 +204,13 @@
       "when": 1795617564516,
       "tag": "0028_tighten_household_select_and_pro_check",
       "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1796091967086,
+      "tag": "0029_create_price_comparisons",
+      "breakpoints": true
     }
   ]
 }

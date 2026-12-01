@@ -101,3 +101,9 @@ database read-back.
   - Last member: step 1 "Yes, continue (5s)" and step 2 "not reversible" "Yes, delete & leave (5s)" both locked 5s; afterwards the home no longer exists.
   - Database: on a fresh 3-member home, removing the sole owner made the oldest member owner and left the newer one as member. No page errors.
 - Not tested: two real accounts in separate browsers (the handed-over owner signing in). All test homes, placeholder members and the test account's setup rows removed.
+
+## 2026-12-01 — Editable Shopping and unit price comparisons
+- Typecheck clean; full standard Vitest suite 33/33 PASS, 11 opt-in database integration tests skipped. Preview build OK.
+- New comparison maths tests 5/5: four-column maximum, multiplier defaults of 1, 200 × 4 × 5 = 4,000 pulls and $10 / 4,000 = $0.0025 per pull, cheapest-first percentage ranking, and rejection of zero/negative multipliers.
+- Read-only database inspection confirmed one SELECT/INSERT/UPDATE/DELETE household-member policy per operation on both comparison tables. No test accounts, auth settings or household rows were created or changed.
+- Not tested: signed-in browser flows for editing a Shopping entry or creating/saving/ranking comparisons. Account-based end-to-end testing remains a separate confirmed step.

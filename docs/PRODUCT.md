@@ -143,12 +143,25 @@ Google) · Welcome tour (`/welcome`) · Setup / create-or-join (`/setup`) ·
 Inventory · Quick stock check (`/reconcile`) · Use up (`/consume`) · Scan
 (single "Do we have this?" with "Add N to stock", or "Restock several"
 basket) · Add item · Item detail (incl. "Correct the count") · Shopping
-(Running low + buy requests) · More (household switching, members, join
-requests, open/closed join switch, "New code", optional-details switches,
-Telegram reminders, restart welcome, promo code, account).
+(Running low + editable buy requests) · Unit price comparisons · More
+(household switching, members, join requests, open/closed join switch,
+"New code", optional-details switches, Telegram reminders, restart welcome,
+promo code, account).
 
 ## Newer features
 
+- **Editable shopping requests** — the pencil on a pending Shopping entry
+  opens its name, quantity, notes and shopper hints for in-place editing.
+  Household membership is checked on update; no delete-and-recreate step.
+- **Unit price comparisons** — More → Unit price comparisons uses a
+  category-first workflow: create the product name, final unit, currency
+  symbol and custom multiplier labels, then save brand/offer rows with their
+  amounts and total bundle price. Entries are ranked cheapest first, with a
+  Best value badge and percentage difference. **Design constraint: one to
+  four multiplier columns per comparison.** Four levels cover nested packs
+  and promotional bundles without making mobile forms unwieldy. Every amount
+  defaults to 1. Comparisons and entries are household-shared and protected
+  by the same membership rules; calculation maths is pure and unit-tested.
 - **Welcome flow** — shown once per account, resumable, skippable; existing
   accounts were marked completed. First-use tips never show during the tour.
 - **Invite code control** — closing join requests rejects new applications;

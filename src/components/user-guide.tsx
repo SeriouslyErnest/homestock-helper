@@ -113,6 +113,7 @@ const FLOWS: Flow[] = [
     alt: "Shopping list with quick add box, running low at home list and items to buy",
     steps: [
       "Type what's needed, use − / + for how many, and tap + to add. “Add details” lets you add notes and tags.",
+      "Tap the pencil on anything still to buy to edit its name, quantity, notes or hints — no need to delete and add it again.",
       "“Running low at home” fills itself from items under their minimum — tap “+ List” to add one.",
       "Tick things off as you buy them. Ticking a tracked item adds it to the stock; unticking reverses it.",
     ],
@@ -153,6 +154,16 @@ const FLOWS: Flow[] = [
       "Enter an eligible trial or promo code under More → Have a code?. Payments are not connected yet. Forecasts are estimates, and new homes need recorded use before patterns appear.",
     ],
     tip: "The picture uses a fictional home and sample figures. See all Pro features and sample screenshots on the separate HomeStock Pro page.",
+  },
+  {
+    title: "12. Compare grocery unit prices",
+    steps: [
+      "Open More → Unit price comparisons and create a product such as Tissue paper. Set the final unit (for example, pull), currency symbol and up to four multiplier labels.",
+      "After saving the setup, add each brand or offer. Every amount starts at 1; change the ones you need and enter the price for the whole bundle.",
+      "For example, 200 pulls × 4 packs × 5 bundles at $10 works out to 4,000 pulls and $0.0025 per pull.",
+      "Saved entries appear cheapest first. The lowest unit price gets Best value; the others show how much more they cost. Everyone in the home sees the same saved comparisons.",
+    ],
+    tip: "Use the pencil to correct a brand entry. The four-column limit keeps nested pack promotions manageable on a phone.",
   },
 ];
 

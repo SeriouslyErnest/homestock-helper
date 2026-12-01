@@ -15,6 +15,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ProRouteImport } from './routes/pro'
 import { Route as AuthenticatedAddRouteImport } from './routes/_authenticated/add'
+import { Route as AuthenticatedComparisonsRouteImport } from './routes/_authenticated/comparisons'
 import { Route as AuthenticatedConsumeRouteImport } from './routes/_authenticated/consume'
 import { Route as AuthenticatedInsightsRouteImport } from './routes/_authenticated/insights'
 import { Route as AuthenticatedInventoryRouteImport } from './routes/_authenticated/inventory'
@@ -25,6 +26,7 @@ import { Route as AuthenticatedSetupRouteImport } from './routes/_authenticated/
 import { Route as AuthenticatedShoppingRouteImport } from './routes/_authenticated/shopping'
 import { Route as AuthenticatedWelcomeRouteImport } from './routes/_authenticated/welcome'
 import { Route as OpsSplatRouteImport } from './routes/ops.$'
+import { Route as AuthenticatedComparisonsComparisonIdRouteImport } from './routes/_authenticated/comparisons/$comparisonId'
 import { Route as AuthenticatedItemItemIdRouteImport } from './routes/_authenticated/item/$itemId'
 import { Route as ApiPublicCronExpiryDigestRouteImport } from './routes/api/public/cron/expiry-digest'
 import { Route as ApiPublicTelegramWebhookRouteImport } from './routes/api/public/telegram/webhook'
@@ -58,6 +60,12 @@ const AuthenticatedAddRoute = AuthenticatedAddRouteImport.update({
   path: '/add',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedComparisonsRoute =
+  AuthenticatedComparisonsRouteImport.update({
+    id: '/comparisons',
+    path: '/comparisons',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedConsumeRoute = AuthenticatedConsumeRouteImport.update({
   id: '/consume',
   path: '/consume',
@@ -108,6 +116,12 @@ const OpsSplatRoute = OpsSplatRouteImport.update({
   path: '/ops/$',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedComparisonsComparisonIdRoute =
+  AuthenticatedComparisonsComparisonIdRouteImport.update({
+    id: '/$comparisonId',
+    path: '/$comparisonId',
+    getParentRoute: () => AuthenticatedComparisonsRoute,
+  } as any)
 const AuthenticatedItemItemIdRoute = AuthenticatedItemItemIdRouteImport.update({
   id: '/item/$itemId',
   path: '/item/$itemId',
@@ -132,6 +146,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/pro': typeof ProRoute
   '/add': typeof AuthenticatedAddRoute
+  '/comparisons': typeof AuthenticatedComparisonsRouteWithChildren
   '/consume': typeof AuthenticatedConsumeRoute
   '/insights': typeof AuthenticatedInsightsRoute
   '/inventory': typeof AuthenticatedInventoryRoute
@@ -142,6 +157,7 @@ export interface FileRoutesByFullPath {
   '/shopping': typeof AuthenticatedShoppingRoute
   '/welcome': typeof AuthenticatedWelcomeRoute
   '/ops/$': typeof OpsSplatRoute
+  '/comparisons/$comparisonId': typeof AuthenticatedComparisonsComparisonIdRoute
   '/item/$itemId': typeof AuthenticatedItemItemIdRoute
   '/api/public/cron/expiry-digest': typeof ApiPublicCronExpiryDigestRoute
   '/api/public/telegram/webhook': typeof ApiPublicTelegramWebhookRoute
@@ -152,6 +168,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/pro': typeof ProRoute
   '/add': typeof AuthenticatedAddRoute
+  '/comparisons': typeof AuthenticatedComparisonsRouteWithChildren
   '/consume': typeof AuthenticatedConsumeRoute
   '/insights': typeof AuthenticatedInsightsRoute
   '/inventory': typeof AuthenticatedInventoryRoute
@@ -162,6 +179,7 @@ export interface FileRoutesByTo {
   '/shopping': typeof AuthenticatedShoppingRoute
   '/welcome': typeof AuthenticatedWelcomeRoute
   '/ops/$': typeof OpsSplatRoute
+  '/comparisons/$comparisonId': typeof AuthenticatedComparisonsComparisonIdRoute
   '/item/$itemId': typeof AuthenticatedItemItemIdRoute
   '/api/public/cron/expiry-digest': typeof ApiPublicCronExpiryDigestRoute
   '/api/public/telegram/webhook': typeof ApiPublicTelegramWebhookRoute
@@ -174,6 +192,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/pro': typeof ProRoute
   '/_authenticated/add': typeof AuthenticatedAddRoute
+  '/_authenticated/comparisons': typeof AuthenticatedComparisonsRouteWithChildren
   '/_authenticated/consume': typeof AuthenticatedConsumeRoute
   '/_authenticated/insights': typeof AuthenticatedInsightsRoute
   '/_authenticated/inventory': typeof AuthenticatedInventoryRoute
@@ -184,6 +203,7 @@ export interface FileRoutesById {
   '/_authenticated/shopping': typeof AuthenticatedShoppingRoute
   '/_authenticated/welcome': typeof AuthenticatedWelcomeRoute
   '/ops/$': typeof OpsSplatRoute
+  '/_authenticated/comparisons/$comparisonId': typeof AuthenticatedComparisonsComparisonIdRoute
   '/_authenticated/item/$itemId': typeof AuthenticatedItemItemIdRoute
   '/api/public/cron/expiry-digest': typeof ApiPublicCronExpiryDigestRoute
   '/api/public/telegram/webhook': typeof ApiPublicTelegramWebhookRoute
@@ -196,6 +216,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/pro'
     | '/add'
+    | '/comparisons'
     | '/consume'
     | '/insights'
     | '/inventory'
@@ -206,6 +227,7 @@ export interface FileRouteTypes {
     | '/shopping'
     | '/welcome'
     | '/ops/$'
+    | '/comparisons/$comparisonId'
     | '/item/$itemId'
     | '/api/public/cron/expiry-digest'
     | '/api/public/telegram/webhook'
@@ -216,6 +238,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/pro'
     | '/add'
+    | '/comparisons'
     | '/consume'
     | '/insights'
     | '/inventory'
@@ -226,6 +249,7 @@ export interface FileRouteTypes {
     | '/shopping'
     | '/welcome'
     | '/ops/$'
+    | '/comparisons/$comparisonId'
     | '/item/$itemId'
     | '/api/public/cron/expiry-digest'
     | '/api/public/telegram/webhook'
@@ -237,6 +261,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/pro'
     | '/_authenticated/add'
+    | '/_authenticated/comparisons'
     | '/_authenticated/consume'
     | '/_authenticated/insights'
     | '/_authenticated/inventory'
@@ -247,6 +272,7 @@ export interface FileRouteTypes {
     | '/_authenticated/shopping'
     | '/_authenticated/welcome'
     | '/ops/$'
+    | '/_authenticated/comparisons/$comparisonId'
     | '/_authenticated/item/$itemId'
     | '/api/public/cron/expiry-digest'
     | '/api/public/telegram/webhook'
@@ -305,6 +331,13 @@ declare module '@tanstack/react-router' {
       path: '/add'
       fullPath: '/add'
       preLoaderRoute: typeof AuthenticatedAddRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/comparisons': {
+      id: '/_authenticated/comparisons'
+      path: '/comparisons'
+      fullPath: '/comparisons'
+      preLoaderRoute: typeof AuthenticatedComparisonsRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/consume': {
@@ -377,6 +410,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OpsSplatRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/comparisons/$comparisonId': {
+      id: '/_authenticated/comparisons/$comparisonId'
+      path: '/$comparisonId'
+      fullPath: '/comparisons/$comparisonId'
+      preLoaderRoute: typeof AuthenticatedComparisonsComparisonIdRouteImport
+      parentRoute: typeof AuthenticatedComparisonsRoute
+    }
     '/_authenticated/item/$itemId': {
       id: '/_authenticated/item/$itemId'
       path: '/item/$itemId'
@@ -401,8 +441,24 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedComparisonsRouteChildren {
+  AuthenticatedComparisonsComparisonIdRoute: typeof AuthenticatedComparisonsComparisonIdRoute
+}
+
+const AuthenticatedComparisonsRouteChildren: AuthenticatedComparisonsRouteChildren =
+  {
+    AuthenticatedComparisonsComparisonIdRoute:
+      AuthenticatedComparisonsComparisonIdRoute,
+  }
+
+const AuthenticatedComparisonsRouteWithChildren =
+  AuthenticatedComparisonsRoute._addFileChildren(
+    AuthenticatedComparisonsRouteChildren,
+  )
+
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAddRoute: typeof AuthenticatedAddRoute
+  AuthenticatedComparisonsRoute: typeof AuthenticatedComparisonsRouteWithChildren
   AuthenticatedConsumeRoute: typeof AuthenticatedConsumeRoute
   AuthenticatedInsightsRoute: typeof AuthenticatedInsightsRoute
   AuthenticatedInventoryRoute: typeof AuthenticatedInventoryRoute
@@ -417,6 +473,7 @@ interface AuthenticatedRouteRouteChildren {
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAddRoute: AuthenticatedAddRoute,
+  AuthenticatedComparisonsRoute: AuthenticatedComparisonsRouteWithChildren,
   AuthenticatedConsumeRoute: AuthenticatedConsumeRoute,
   AuthenticatedInsightsRoute: AuthenticatedInsightsRoute,
   AuthenticatedInventoryRoute: AuthenticatedInventoryRoute,

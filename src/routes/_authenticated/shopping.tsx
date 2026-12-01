@@ -2,11 +2,12 @@ import { FirstUseTip } from "@/lib/onboarding";
 import { createFileRoute } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { Plus, Trash2 } from "lucide-react";
+import { Pencil, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { AppShell } from "@/components/app-shell";
 import { ProductPhotoDialog } from "@/components/product-photo-dialog";
 import { AddExpiryDialog, addStock } from "@/components/add-expiry-dialog";
+import { ShoppingItemEditor } from "@/components/shopping-item-editor";
 import {
   emojiFor,
   formatLocalDateTime,
@@ -51,6 +52,7 @@ function ShoppingPage() {
   const [expiryFor, setExpiryFor] = useState<{ id: string; name: string; qty: number } | null>(
     null,
   );
+  const [editing, setEditing] = useState<ShoppingItem | null>(null);
 
   const toggleTag = (tag: string) =>
     setTags((prev) => (prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]));
@@ -443,6 +445,13 @@ function ShoppingPage() {
                   )}
                 </div>
                 <button
+                  onClick={() => setEditing(entry)}
+                  aria-label={`Edit ${entry.name}`}
+                  className="grid h-11 w-11 shrink-0 place-items-center text-muted-foreground"
+                >
+                  <Pencil size={16} />
+                </button>
+                <button
                   onClick={() => remove(entry.id)}
                   aria-label={`Remove ${entry.name}`}
                   className="p-2 text-muted-foreground"
@@ -518,6 +527,12 @@ function ShoppingPage() {
           </div>
         </section>
       )}
+      <ShoppingItemEditor
+        entry={editing}
+        householdId={household?.id}
+        onClose={() => setEditing(null)}
+        onSaved={invalidate}
+      />
       <AddExpiryDialog
         item={expiryFor}
         qty={expiryFor?.qty ?? 1}
