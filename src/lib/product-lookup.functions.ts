@@ -118,8 +118,8 @@ export const cacheManualProduct = createServerFn({ method: "POST" })
   });
 
 /**
- * Anyone can flag a shared, typed-in name. One flag hides it for everyone
- * straight away and puts it in the admin console queue — no paid scanning.
+ * Anyone can flag a shared, typed-in name for admin review.
+ * Reports are queued in product_reports; only admins can remove or modify shared products.
  */
 export const reportProductName = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -129,13 +129,6 @@ export const reportProductName = createServerFn({ method: "POST" })
     return { barcode };
   })
   .handler(async ({ data, context }) => {
-    // Only someone who actually has this barcode in one of their homes may hide it straight away.
-    const { data: mine } = await context.supabase
-      .from("items")
-      .select("id")
-      .eq("barcode", data.barcode)
-      .limit(1);
-    const canHide = !!mine && mine.length > 0;
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: product } = await supabaseAdmin
       .from("products")
@@ -149,11 +142,5 @@ export const reportProductName = createServerFn({ method: "POST" })
         { barcode: data.barcode, reporter_id: context.userId, reported_name: product.name },
         { onConflict: "barcode,reporter_id", ignoreDuplicates: true },
       );
-    // Others' reports go to the admin queue without hiding the name for everyone.
-    if (!canHide) return { ok: true };
-    await supabaseAdmin
-      .from("products")
-      .update({ hidden_at: new Date().toISOString() })
-      .eq("barcode", data.barcode);
     return { ok: true };
   });

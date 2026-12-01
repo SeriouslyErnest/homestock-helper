@@ -353,6 +353,19 @@ export const adminGrantAccess = createServerFn({ method: "POST" })
       "BILLING_ADMIN",
       "SUPPORT_ADMIN",
     ]);
+    const targetUserId = String(data.userId ?? "").trim();
+    if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(targetUserId)) {
+      throw new Error("Invalid account ID");
+    }
+    if (targetUserId === context.userId) {
+      throw new Error("Admins cannot grant access to their own account");
+    }
+    if (data.tier !== "paid" && data.tier !== "free") {
+      throw new Error("Unknown plan");
+    }
+    if (data.source !== "complimentary" && data.source !== "trial") {
+      throw new Error("Invalid grant source");
+    }
     if (!data.reason.trim()) throw new Error("A reason is required");
     if (data.days === null && role !== "SUPER_ADMIN") {
       throw new Error("Only a super admin can grant access with no end date");
@@ -367,7 +380,7 @@ export const adminGrantAccess = createServerFn({ method: "POST" })
     const { data: grant, error } = await supabaseAdmin
       .from("entitlement_grants")
       .insert({
-        user_id: data.userId,
+        user_id: targetUserId,
         tier: data.tier,
         source: data.source,
         ends_at: endsAt,
@@ -381,7 +394,7 @@ export const adminGrantAccess = createServerFn({ method: "POST" })
       adminUserId: context.userId,
       actionType: "grant.created",
       targetType: "account",
-      targetId: data.userId,
+      targetId: targetUserId,
       afterJson: grant,
       reason: data.reason.trim(),
     });

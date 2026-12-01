@@ -6,7 +6,7 @@ import { AppShell } from "@/components/app-shell";
 import { ProductPhotoDialog } from "@/components/product-photo-dialog";
 import { cacheManualProduct, reportProductName } from "@/lib/product-lookup.functions";
 
-/** Flags a shared, typed-in name. One tap; hidden for everyone immediately. */
+/** Flags a shared, typed-in name for admin review. */
 function ReportName({ barcode }: { barcode: string }) {
   const [state, setState] = useState<"idle" | "busy" | "done" | "error">("idle");
   if (state === "done")
