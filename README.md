@@ -36,7 +36,7 @@ Built with TanStack Start (React 19), Tailwind CSS v4 and Supabase
   auto-matched.
 - **Unit price comparisons** — category-first setup with a final unit,
   currency symbol and 1–4 custom multiplier labels, then saved brand/offer
-  rows ranked by calculated unit price. Shared per household under More.
+  rows ranked by calculated unit price. Shared per household under Shopping, free and Pro alike.
 - **Expiry tracking (optional)** — never blocks restock; quick 3/5/14-day
   buttons. Inventory surfaces "expiring soon" as its own card and filter.
   Owners can switch the expiry and location boxes off per household
@@ -191,7 +191,7 @@ src/routes/                  TanStack Start file routes
     inventory.tsx  consume.tsx  scan.tsx  add.tsx  shopping.tsx
     more.tsx       setup.tsx    item/$itemId.tsx   insights.tsx
     comparisons.tsx            Comparison templates and saved products
-    comparisons/$comparisonId.tsx  Brand entries and unit-price ranking
+    comparisons_/$comparisonId.tsx  Independent brand-entry and ranking page
 src/lib/
   homestock.ts               Shared queries, household switching, date helpers
   price-comparisons.ts       Household-scoped comparison queries

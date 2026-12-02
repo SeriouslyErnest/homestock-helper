@@ -153,7 +153,7 @@ promo code, account).
 - **Editable shopping requests** — the pencil on a pending Shopping entry
   opens its name, quantity, notes and shopper hints for in-place editing.
   Household membership is checked on update; no delete-and-recreate step.
-- **Unit price comparisons** — More → Unit price comparisons uses a
+- **Unit price comparisons** — Shopping → Unit price comparisons uses a
   category-first workflow: create the product name, final unit, currency
   symbol and custom multiplier labels, then save brand/offer rows with their
   amounts and total bundle price. Entries are ranked cheapest first, with a
@@ -162,6 +162,7 @@ promo code, account).
   and promotional bundles without making mobile forms unwieldy. Every amount
   defaults to 1. Comparisons and entries are household-shared and protected
   by the same membership rules; calculation maths is pure and unit-tested.
+  Available to all homes, not a Pro-only feature.
 - **Welcome flow** — shown once per account, resumable, skippable; existing
   accounts were marked completed. First-use tips never show during the tour.
 - **Invite code control** — closing join requests rejects new applications;

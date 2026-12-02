@@ -158,7 +158,7 @@ const FLOWS: Flow[] = [
   {
     title: "12. Compare grocery unit prices",
     steps: [
-      "Open More → Unit price comparisons and create a product such as Tissue paper. Set the final unit (for example, pull), currency symbol and up to four multiplier labels.",
+      "Open Shopping → Unit price comparisons and create a product such as Tissue paper. Set the final unit (for example, pull), currency symbol and up to four multiplier labels.",
       "After saving the setup, add each brand or offer. Every amount starts at 1; change the ones you need and enter the price for the whole bundle.",
       "For example, 200 pulls × 4 packs × 5 bundles at $10 works out to 4,000 pulls and $0.0025 per pull.",
       "Saved entries appear cheapest first. The lowest unit price gets Best value; the others show how much more they cost. Everyone in the home sees the same saved comparisons.",

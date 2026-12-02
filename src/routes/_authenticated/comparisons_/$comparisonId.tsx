@@ -15,7 +15,7 @@ import {
 } from "@/lib/price-comparison-math";
 import { usePriceComparison, usePriceComparisonEntries } from "@/lib/price-comparisons";
 
-export const Route = createFileRoute("/_authenticated/comparisons/$comparisonId")({
+export const Route = createFileRoute("/_authenticated/comparisons_/$comparisonId")({
   head: () => ({
     meta: [
       { title: "Compare brand prices — HomeStock" },
@@ -40,33 +40,42 @@ function ComparisonDetailPage() {
   const queryClient = useQueryClient();
   const navigate = useNavigate();
   const [brandName, setBrandName] = useState("");
-  const [multipliers, setMultipliers] = useState<number[]>([1]);
+  const [multipliers, setMultipliers] = useState<string[]>(["1"]);
   const [price, setPrice] = useState("");
   const [note, setNote] = useState("");
   const [editingId, setEditingId] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [confirmDelete, setConfirmDelete] = useState(false);
 
+  const multiplierCount = comparison?.multiplier_labels.length ?? 0;
+  // Initialize only when the selected setup changes, not on background query refreshes.
   useEffect(() => {
-    if (comparison && !editingId) setMultipliers(defaultMultipliers(comparison.multiplier_labels.length));
-  }, [comparison, editingId]);
+    if (multiplierCount === 0) return;
+    setMultipliers(defaultMultipliers(multiplierCount).map(String));
+    setBrandName("");
+    setPrice("");
+    setNote("");
+    setEditingId(null);
+    setConfirmDelete(false);
+  }, [comparisonId, multiplierCount]);
 
   const ranked = rankComparisonEntries(entries ?? []);
   const numericPrice = Number(price);
+  const numericMultipliers = multipliers.map(Number);
   const validEntry =
     !!brandName.trim() &&
     price !== "" &&
     Number.isFinite(numericPrice) &&
     numericPrice >= 0 &&
     multipliers.length === (comparison?.multiplier_labels.length ?? 0) &&
-    multipliers.every((value) => Number.isFinite(value) && value > 0);
+    numericMultipliers.every((value) => Number.isFinite(value) && value > 0);
 
   function resetForm() {
     setBrandName("");
     setPrice("");
     setNote("");
     setEditingId(null);
-    setMultipliers(defaultMultipliers(comparison?.multiplier_labels.length ?? 1));
+    setMultipliers(defaultMultipliers(comparison?.multiplier_labels.length ?? 1).map(String));
   }
 
   function editEntry(entryId: string) {
@@ -74,7 +83,7 @@ function ComparisonDetailPage() {
     if (!entry) return;
     setEditingId(entry.id);
     setBrandName(entry.brand_name);
-    setMultipliers(entry.multipliers.map(Number));
+    setMultipliers(entry.multipliers.map(String));
     setPrice(String(entry.price));
     setNote(entry.note ?? "");
   }
@@ -85,7 +94,7 @@ function ComparisonDetailPage() {
     setBusy(true);
     const payload = {
       brand_name: brandName.trim(),
-      multipliers,
+      multipliers: numericMultipliers,
       price: numericPrice,
       note: note.trim() || null,
     };
@@ -181,10 +190,11 @@ function ComparisonDetailPage() {
                 type="number"
                 min={0.000001}
                 step="any"
-                value={multipliers[index] ?? 1}
+                inputMode="decimal"
+                value={multipliers[index] ?? "1"}
                 onChange={(event) =>
                   setMultipliers((current) =>
-                    current.map((value, position) => position === index ? Number(event.target.value) : value),
+                    current.map((value, position) => position === index ? event.target.value : value),
                   )
                 }
                 className={field}

@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { BarChart3, Ban, Calculator, Check, Copy, LogOut, MessageSquareHeart, RefreshCw, RotateCcw, UserMinus, X } from "lucide-react";
+import { BarChart3, Ban, Check, Copy, LogOut, MessageSquareHeart, RefreshCw, RotateCcw, UserMinus, X } from "lucide-react";
 import { toast } from "sonner";
 import { AppShell } from "@/components/app-shell";
 import { ProBadge } from "@/components/pro-badge";
@@ -351,13 +351,6 @@ function MorePage() {
           <BarChart3 size={18} className="text-brand" />
           <span className="flex-1">Household insights</span>
           {!pro?.pro && <span className="text-xs text-muted-foreground">Pro</span>}
-        </Link>
-        <Link
-          to="/comparisons"
-          className="mb-4 flex items-center gap-3 rounded-2xl bg-surface-2 p-3 text-sm font-semibold"
-        >
-          <Calculator size={18} className="text-brand" />
-          <span className="flex-1">Unit price comparisons</span>
         </Link>
         <Link to="/pro" className="mb-4 block text-sm font-semibold text-brand underline">Explore Pro features</Link>
         <label htmlFor="hh-name" className="mb-1 block text-xs font-bold text-muted-foreground">

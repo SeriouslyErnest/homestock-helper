@@ -24,3 +24,5 @@
 - adjust_item_quantity/set_item_quantity clear expires_on when a row reaches 0 — why: empty stock must never show as expiring.
 - Public Pro previews use isolated, fictional read-only screenshot subjects and CDN asset pointers; never fetch or seed household data for marketing — why: sample screenshots must not disclose real homes or trigger telemetry/billing writes.
 - Homes: removing a member needs confirmation; leaving as sole owner passes ownership to the oldest member (DB trigger after_member_removed); a home with no members is deleted. Leave confirmations use 5s countdowns. — why: no orphaned, ownerless homes.
+- Comparison detail lives in the un-nested comparisons_/$comparisonId route, preserving /comparisons/$comparisonId without mounting inside the standalone list page — why: the list has no Outlet.
+- Keep comparison multiplier inputs as string drafts and initialize only on setup ID or multiplier-count changes — why: clearing a number or refreshing queries must not overwrite an unfinished brand entry.

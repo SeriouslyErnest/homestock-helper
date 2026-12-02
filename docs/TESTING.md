@@ -107,3 +107,10 @@ database read-back.
 - New comparison maths tests 5/5: four-column maximum, multiplier defaults of 1, 200 × 4 × 5 = 4,000 pulls and $10 / 4,000 = $0.0025 per pull, cheapest-first percentage ranking, and rejection of zero/negative multipliers.
 - Read-only database inspection confirmed one SELECT/INSERT/UPDATE/DELETE household-member policy per operation on both comparison tables. No test accounts, auth settings or household rows were created or changed.
 - Not tested: signed-in browser flows for editing a Shopping entry or creating/saving/ranking comparisons. Account-based end-to-end testing remains a separate confirmed step.
+
+## 2026-12-02 — Comparison navigation and Shopping shortcut
+- Standard Vitest suite: 33/33 PASS; 11 opt-in database integration tests skipped. Latest preview build OK.
+- Regenerated route tree confirms `/comparisons/$comparisonId` mounts directly beneath the authenticated layout, not the standalone comparisons list. Existing saved URLs are unchanged.
+- Multiplier drafts now allow empty input while typing, convert to numbers only on save, and initialize on setup ID/count changes rather than background refetches.
+- Shortcut moved from More to Shopping; product documentation and user guide updated. Comparisons remain available to free and Pro homes.
+- Signed-in create → add brand → read saved ranking and phone interaction tests are deferred to a separately confirmed account-testing step. No auth settings, accounts or database records were changed.

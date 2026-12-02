@@ -1,10 +1,11 @@
 import { FirstUseTip } from "@/lib/onboarding";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { Pencil, Plus, Trash2 } from "lucide-react";
+import { Calculator, ChevronRight, Pencil, Plus, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { AppShell } from "@/components/app-shell";
+import { Button } from "@/components/ui/button";
 import { ProductPhotoDialog } from "@/components/product-photo-dialog";
 import { AddExpiryDialog, addStock } from "@/components/add-expiry-dialog";
 import { ShoppingItemEditor } from "@/components/shopping-item-editor";
@@ -223,6 +224,13 @@ function ShoppingPage() {
       title="Shopping list"
       subtitle="What the household needs — anyone can add or tick off."
     >
+      <Button asChild variant="ghost" className="mb-4 min-h-11 w-full justify-start gap-3 whitespace-normal px-2 text-brand">
+        <Link to="/comparisons">
+          <Calculator size={18} />
+          <span className="min-w-0 flex-1 text-left">Unit price comparisons</span>
+          <ChevronRight size={16} />
+        </Link>
+      </Button>
       <form onSubmit={addQuick} className="mb-4">
         <div className="flex flex-wrap items-center gap-1.5 min-[360px]:flex-nowrap">
           <input
