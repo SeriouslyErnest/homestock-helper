@@ -53,9 +53,13 @@ export const Route = createFileRoute("/ops/$")({
   component: Console,
   head: () => ({
     meta: [
-      { title: "Not found" },
+      { title: "Unavailable page — HomeStock" },
       { name: "robots", content: "noindex, nofollow" },
-      { name: "description", content: "Page not found." },
+      { name: "description", content: "This HomeStock page is unavailable." },
+      { property: "og:title", content: "Unavailable page — HomeStock" },
+      { property: "og:description", content: "This HomeStock page is unavailable." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
 });
