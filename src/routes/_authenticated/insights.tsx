@@ -1,24 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
-import { useMemo } from "react";
+import { useServerFn } from "@tanstack/react-start";
 import { AppShell } from "@/components/app-shell";
 import { ProBadge } from "@/components/pro-badge";
 import { Button } from "@/components/ui/button";
-import { supabase } from "@/integrations/supabase/client";
-import { useHousehold, useHouseholdPro, useItems } from "@/lib/homestock";
+import { useHousehold } from "@/lib/homestock";
 import { PRO_FEATURES } from "@/lib/billing";
-import {
-  buildProductInsights,
-  DEAD_STOCK_DAYS,
-  deadStock,
-  expiringSoon,
-  runningOutSoon,
-  topStaples,
-  wastedUnits,
-  weeklyFlow,
-  type InsightEvent,
-  type InsightSnapshot,
-} from "@/lib/insights";
+import { DEAD_STOCK_DAYS } from "@/lib/insights";
+import { getHouseholdInsights } from "@/lib/insights.functions";
 
 export const Route = createFileRoute("/_authenticated/insights")({
   head: () => ({
@@ -47,62 +36,16 @@ function localToday(): string {
 
 function InsightsPage() {
   const { data: household } = useHousehold();
-  const { data: pro, isLoading: proLoading } = useHouseholdPro(household?.id);
-  const isPro = !!pro?.pro;
-  const { data: items } = useItems(household?.id);
+  const loadInsights = useServerFn(getHouseholdInsights);
+  const today = localToday();
 
-  const events = useQuery({
-    queryKey: ["insight-events", household?.id],
-    enabled: !!household?.id && isPro,
-    queryFn: async (): Promise<InsightEvent[]> => {
-      const since = new Date(Date.now() - 180 * 86400000).toISOString();
-      const { data, error } = await supabase
-        .from("inventory_events")
-        .select("item_id, kind, delta, created_at")
-        .eq("household_id", household!.id)
-        .gte("created_at", since)
-        .order("created_at", { ascending: false })
-        .limit(5000);
-      if (error) throw error;
-      return (data ?? []) as InsightEvent[];
-    },
+  const insightsQuery = useQuery({
+    queryKey: ["household-insights", household?.id, today],
+    enabled: !!household?.id,
+    queryFn: () => loadInsights({ data: { householdId: household!.id, today } }),
   });
 
-  const snapshots = useQuery({
-    queryKey: ["insight-snapshots", household?.id],
-    enabled: !!household?.id && isPro,
-    queryFn: async (): Promise<InsightSnapshot[]> => {
-      const since = new Date(Date.now() - 90 * 86400000).toISOString().slice(0, 10);
-      const { data, error } = await supabase
-        .from("stock_snapshots")
-        .select("item_id, snapshot_date, quantity, expires_on")
-        .eq("household_id", household!.id)
-        .gte("snapshot_date", since)
-        .limit(10000);
-      if (error) throw error;
-      return (data ?? []) as InsightSnapshot[];
-    },
-  });
-
-  const view = useMemo(() => {
-    if (!items || !events.data) return null;
-    const products = buildProductInsights(items, events.data);
-    return {
-      products,
-      dead: deadStock(products),
-      soon: runningOutSoon(products, 7),
-      staples: topStaples(products, 5),
-      expiring: expiringSoon(products, localToday()),
-      flow: weeklyFlow(events.data, 8),
-      wasted: wastedUnits(snapshots.data ?? []),
-      cycles: products
-        .filter((p) => p.restockEveryDays !== null)
-        .sort((a, b) => a.restockEveryDays! - b.restockEveryDays!)
-        .slice(0, 6),
-    };
-  }, [items, events.data, snapshots.data]);
-
-  if (proLoading || !household) {
+  if (!household || insightsQuery.isLoading) {
     return (
       <AppShell title="Household insights">
         <p className="text-sm text-muted-foreground">Loading…</p>
@@ -110,7 +53,15 @@ function InsightsPage() {
     );
   }
 
-  if (!isPro) {
+  if (insightsQuery.isError) {
+    return (
+      <AppShell title="Household insights" subtitle={household.name}>
+        <p className="text-sm text-muted-foreground">Couldn't load insights right now. Try again shortly.</p>
+      </AppShell>
+    );
+  }
+
+  if (!insightsQuery.data?.pro) {
     return (
       <AppShell title="Household insights" subtitle={household.name}>
         <section className="rounded-2xl border border-border bg-card p-5">
@@ -139,7 +90,9 @@ function InsightsPage() {
     );
   }
 
-  const maxFlow = Math.max(1, ...(view?.flow ?? []).flatMap((w) => [w.inUnits, w.outUnits]));
+  const view = insightsQuery.data.view;
+  const maxFlow = Math.max(1, ...view.flow.flatMap((w) => [w.inUnits, w.outUnits]));
+  const firstWeek = view.flow[0]?.weekStart;
 
   return (
     <AppShell
@@ -151,13 +104,10 @@ function InsightsPage() {
         </div>
       }
     >
-      {!view ? (
-        <p className="text-sm text-muted-foreground">Counting…</p>
-      ) : (
         <div className="space-y-5">
           <div className="grid grid-cols-3 gap-2">
-            <Stat label="Used, 30 days" value={sum(view.products.map((p) => p.usedLast30))} />
-            <Stat label="Added, 30 days" value={sum(view.products.map((p) => p.restockedLast30))} />
+            <Stat label="Used, 30 days" value={view.usedLast30} />
+            <Stat label="Added, 30 days" value={view.restockedLast30} />
             <Stat label="Spoiled on shelf" value={view.wasted} />
           </div>
 
@@ -217,7 +167,7 @@ function InsightsPage() {
               ))}
             </div>
             <div className="mt-1 flex justify-between text-[10px] text-muted-foreground">
-              <span>{formatDate(view.flow[0]!.weekStart)}</span>
+              <span>{firstWeek ? formatDate(firstWeek) : ""}</span>
               <span>This week</span>
             </div>
           </section>
@@ -227,12 +177,10 @@ function InsightsPage() {
             the day Pro was switched on.
           </p>
         </div>
-      )}
     </AppShell>
   );
 }
 
-const sum = (xs: number[]) => trim(xs.reduce((a, b) => a + b, 0));
 const trim = (n: number) => Math.round(n * 10) / 10;
 function formatDate(iso: string) {
   const [y, m, d] = iso.split("-").map(Number);

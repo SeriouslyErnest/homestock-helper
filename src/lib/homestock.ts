@@ -521,23 +521,16 @@ export function useItemUsage(householdId: string | undefined) {
     enabled: !!householdId,
     staleTime: 60_000,
     queryFn: async (): Promise<Map<string, ItemUsage>> => {
-      const since = new Date(Date.now() - 60 * 86400000).toISOString();
-      const { data, error } = await supabase
-        .from("inventory_events")
-        .select("item_id, kind, created_at")
-        .eq("household_id", householdId!)
-        .eq("kind", "consume")
-        .gte("created_at", since)
-        .order("created_at", { ascending: false })
-        .limit(500);
+      const { data, error } = await supabase.rpc("household_item_usage", {
+        _household_id: householdId!,
+      });
       if (error) throw error;
       const map = new Map<string, ItemUsage>();
       for (const row of data ?? []) {
         if (!row.item_id) continue;
-        const current = map.get(row.item_id) ?? { consumeCount: 0, lastConsumedAt: null };
         map.set(row.item_id, {
-          consumeCount: current.consumeCount + 1,
-          lastConsumedAt: current.lastConsumedAt ?? row.created_at,
+          consumeCount: Number(row.consume_count),
+          lastConsumedAt: row.last_consumed_at,
         });
       }
       return map;
