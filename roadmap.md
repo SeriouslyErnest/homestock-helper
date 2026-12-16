@@ -35,6 +35,7 @@
 - User guide on About page with real screenshots of the 9 key flows (26 Sep 2026); responsive check 320–1280px, shopping add row wraps on very small phones
 
 ## Open
+- [x] Selected security findings: hidden catalogue reporting and rejected-account household access fixed; protected invitations and public barcode lookup classified as false positives. 37 unit tests pass; account testing separate.
 - [x] Fix comparison detail navigation and editable multiplier drafts; move the shortcut from More to Shopping and update guides (33 unit tests pass; account testing separate)
 - [x] Editable shopping list: edit name, quantity, notes and hints in place without recreating the entry
 - [x] Unit price comparisons under Shopping: category-first setup, 1–4 custom multiplier labels, saved brand rows and best-value ranking

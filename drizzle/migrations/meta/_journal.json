@@ -218,6 +218,13 @@
       "when": 1796446462154,
       "tag": "0030_harden_timestamps_and_pro_insights_rls",
       "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1797426315271,
+      "tag": "0031_revoke_unapproved_household_access",
+      "breakpoints": true
     }
   ]
 }

@@ -114,3 +114,10 @@ database read-back.
 - Multiplier drafts now allow empty input while typing, convert to numbers only on save, and initialize on setup ID/count changes rather than background refetches.
 - Shortcut moved from More to Shopping; product documentation and user guide updated. Comparisons remain available to free and Pro homes.
 - Signed-in create → add brand → read saved ranking and phone interaction tests are deferred to a separately confirmed account-testing step. No auth settings, accounts or database records were changed.
+
+## 2026-12-16 — Four selected security findings
+- Standard Vitest suite: 37/37 PASS; 11 opt-in database/account tests skipped. Four new real-handler regression tests exercise hidden/missing catalogue equivalence, visible manual reporting, denied reads, and failed report saves using mocked clients.
+- Preview build OK after application and migration changes. Read-only database inspection confirmed approval is required by membership/ownership helpers and eight restrictive household-data policies, covering inventory, Shopping, home details, membership, activity, snapshots and both comparison tables.
+- Account rejection remains governed by the existing account-approval switch. When enabled, unapproved existing sessions cannot use household row permissions. Disabling that switch preserves the existing approval-off behavior. Household memberships and content are not deleted.
+- The selected invitation and external barcode findings were classified as false positives: invitations require a second-factor-verified superadmin with existing send limits and audit; barcode lookup intentionally reads public records at a fixed Open Food Facts endpoint before inventory capture.
+- No other findings were changed. No authentication settings, temporary accounts, household fixtures, real invitation emails or external catalogue requests were used. Signed-in rejection/approval and live invitation/scanning tests were not run.

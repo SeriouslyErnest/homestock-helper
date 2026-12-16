@@ -130,17 +130,20 @@ export const reportProductName = createServerFn({ method: "POST" })
   })
   .handler(async ({ data, context }) => {
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: product } = await supabaseAdmin
+    // Read as the caller: hidden catalogue entries must behave like missing
+    // entries, including when someone tries to report a guessed barcode.
+    const { data: product, error: lookupError } = await context.supabase
       .from("products")
       .select("barcode, name, source")
       .eq("barcode", data.barcode)
+      .is("hidden_at", null)
       .maybeSingle();
-    if (!product || product.source !== "manual") return { ok: false };
-    await supabaseAdmin
+    if (lookupError || !product || product.source !== "manual") return { ok: false };
+    const { error } = await supabaseAdmin
       .from("product_reports")
       .upsert(
         { barcode: data.barcode, reporter_id: context.userId, reported_name: product.name },
         { onConflict: "barcode,reporter_id", ignoreDuplicates: true },
       );
-    return { ok: true };
+    return { ok: !error };
   });

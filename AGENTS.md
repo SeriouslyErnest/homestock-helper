@@ -26,3 +26,5 @@
 - Homes: removing a member needs confirmation; leaving as sole owner passes ownership to the oldest member (DB trigger after_member_removed); a home with no members is deleted. Leave confirmations use 5s countdowns. — why: no orphaned, ownerless homes.
 - Comparison detail lives in the un-nested comparisons_/$comparisonId route, preserving /comparisons/$comparisonId without mounting inside the standalone list page — why: the list has no Outlet.
 - Keep comparison multiplier inputs as string drafts and initialize only on setup ID or multiplier-count changes — why: clearing a number or refreshing queries must not overwrite an unfinished brand entry.
+- Product reports must resolve products through the caller's visible catalogue before privileged writes — why: hidden barcodes must not be enumerable through reports.
+- Household membership and ownership authorization must require account approval when approval is enabled; household data has an additional restrictive approval policy — why: rejection must revoke access even for existing sessions and alternate policies.
